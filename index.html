@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <title>Neon Meteor Rush</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">ARCADE / SURVIVAL</p><h1>NEON <span>METEOR</span> RUSH</h1></div>
+      <div class="stats">
+        <div><small>SCORE</small><strong id="score">00000</strong></div>
+        <div><small>BEST</small><strong id="best">00000</strong></div>
+        <div><small>SHIELDS</small><strong id="lives">♥ ♥ ♥</strong></div>
+      </div>
+    </header>
+
+    <section class="game-card">
+      <div class="canvas-wrap">
+        <canvas id="game" width="900" height="560" aria-label="Meteor dodging game"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="modal">
+            <p class="eyebrow" id="status">READY PLAYER ONE</p>
+            <h2 id="overlay-title">Dodge the<br><span>meteor storm.</span></h2>
+            <p id="overlay-copy">Move your ship, collect energy orbs and survive as long as you can.</p>
+            <button id="start-btn">START GAME <b>→</b></button>
+            <small class="controls">MOVE: ← → / A D &nbsp; • &nbsp; MOBILE: DRAG YOUR SHIP</small>
+          </div>
+        </div>
+      </div>
+      <footer class="game-footer">
+        <span><i class="dot green"></i> SYSTEM ONLINE</span>
+        <span>COLLECT <b>CYAN ORBS</b> · AVOID <b class="danger">RED METEORS</b></span>
+        <span id="level">SECTOR 01</span>
+      </footer>
+    </section>
+    <p class="hint">TIP: Keep moving. The meteor field gets faster as your score increases.</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

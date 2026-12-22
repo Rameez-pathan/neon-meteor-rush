@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neon-meteor-rush
+  labels:
+    app: neon-meteor-rush
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: neon-meteor-rush
+  template:
+    metadata:
+      labels:
+        app: neon-meteor-rush
+    spec:
+      containers:
+        - name: game
+          image: neon-meteor-rush:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: neon-meteor-rush
+spec:
+  selector:
+    app: neon-meteor-rush
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+  type: NodePort

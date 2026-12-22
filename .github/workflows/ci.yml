@@ -1,0 +1,31 @@
+name: Neon Meteor Rush CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Check required game files
+        run: |
+          test -s index.html
+          test -s style.css
+          test -s game.js
+          echo "Game source files are present."
+      - name: Build Docker image
+        run: docker build -t neon-meteor-rush:${{ github.sha }} .
+      - name: Smoke test container
+        run: |
+          docker run -d --name game-test -p 8080:80 neon-meteor-rush:${{ github.sha }}
+          for i in $(seq 1 15); do
+            if curl --fail http://localhost:8080/; then break; fi
+            sleep 2
+          done
+          curl --fail http://localhost:8080/
+          docker rm -f game-test
